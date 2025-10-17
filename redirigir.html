@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirigiendo…</title>
+  <script>
+    // --- Función para obtener la fecha "YYYY-MM-DD" en la zona horaria de Chile ---
+    function fechaEnSCL(when = new Date()) {
+      // Usamos Intl.DateTimeFormat para fijar la zona horaria a America/Santiago
+      // y formateamos a YYYY-MM-DD (formato en-CA da ISO corto)
+      const fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Santiago',
+        year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      return fmt.format(when); // ej: "2025-10-17"
+    }
+
+    // --- Mapeo de fechas exactas -> URL destino ---
+    // Importante: usamos el año actual (2025) y las fechas que pediste.
+    const destinosPorFecha = {
+      "2025-10-16": "https://docs.google.com/spreadsheets/d/1pPB9dnGbkuLFtcnZwoeGdrEIXfck_sQXMLNSROArioQ/edit?usp=sharing", // Jueves 16
+      "2025-10-17": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",                                              // Viernes 17
+      "2025-10-18": "https://www.neurochispas.com/wiki/10-ejercicios-de-integrales-de-polinomios-resueltos/"   // Sábado 18
+    };
+
+    // --- URL por defecto (si alguien entra fuera de esas fechas) ---
+    const fallback = "https://www.google.com";
+
+    // --- Obtener la fecha 'real' en Chile y redirigir ---
+    const hoySCL = fechaEnSCL();      // "2025-10-17"
+    const destino = destinosPorFecha[hoySCL] || fallback;
+
+    // Redirección inmediata
+    window.location.replace(destino);
+  </script>
+</head>
+<body>
+  <p>Redirigiendo…</p>
+</body>
+</html>
